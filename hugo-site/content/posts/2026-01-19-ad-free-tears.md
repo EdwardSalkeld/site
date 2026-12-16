@@ -1,5 +1,6 @@
 ---
 title: "Ad-free Tears"
+description: "What advertising in ChatGPT could mean for the people who use it."
 date: 2026-01-19T14:00:00Z
 ---
 

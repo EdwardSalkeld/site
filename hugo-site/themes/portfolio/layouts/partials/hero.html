@@ -1,10 +1,19 @@
-<div class="hero">
-    <div class="hero-content">
-        <h1><a href="/">{{ .Site.Title }}</a></h1>
-    </div>
-    <div class="hero-links">
-        <a href="/posts/">Blog</a>
+<header class="card hero">
+    {{ if .IsHome }}
+        <h1 class="name">{{ .Site.Title }}</h1>
+    {{ else }}
+        <a class="name" href="/">{{ .Site.Title }}</a>
+    {{ end }}
+    <nav aria-label="Main">
+        <a href="/posts/"{{ if and .IsSection (eq .Section "posts") }} aria-current="page"{{ end }}>Blog</a>
         <a href="{{ .Site.Params.social.linkedin }}">LinkedIn</a>
         <a href="{{ .Site.Params.social.github }}">GitHub</a>
-    </div>
-</div>
+        <label hidden id="theme-picker">Theme
+            <select id="theme">
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+            </select>
+        </label>
+    </nav>
+</header>

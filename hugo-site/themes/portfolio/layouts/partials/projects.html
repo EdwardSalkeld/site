@@ -4,12 +4,12 @@
     <div class="project-item">
         <h3>
             {{ if .url }}
-            <a href="{{ .url }}" rel="noopener noreferrer" target="_blank">{{ .title }}</a>
+            <a href="{{ .url }}">{{ .title }}</a>
             {{ else }}
             {{ .title }}
             {{ end }}
-            <span class="project-type">{{ .type }}</span>
         </h3>
+        <div class="project-type">{{ .type }}</div>
         <p>{{ .description | markdownify }}</p>
     </div>
     {{ end }}
