@@ -1,0 +1,22 @@
+<script>
+    const root = document.documentElement;
+    try {
+        const saved = localStorage.getItem("theme");
+        if (saved === "dark" || saved === "light") root.dataset.theme = saved;
+    } catch {
+        // Keep the system preference when storage is unavailable.
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+        const select = document.getElementById("theme");
+        select.value = root.dataset.theme || "system";
+        document.getElementById("theme-picker").hidden = false;
+        select.addEventListener("change", () => {
+            root.dataset.theme = select.value;
+            try {
+                localStorage.setItem("theme", select.value);
+            } catch {
+                // The preference still applies on this page.
+            }
+        });
+    });
+</script>

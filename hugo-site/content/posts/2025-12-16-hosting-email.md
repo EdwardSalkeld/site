@@ -1,5 +1,6 @@
 ---
 title: "Should we all start hosting our own email?"
+description: "Revisiting the case for running your own mail server after years of dealing with email infrastructure."
 date: 2025-12-16T21:00:00Z
 ---
 
